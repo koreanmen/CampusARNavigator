@@ -36,7 +36,7 @@ else
         c.RoutePrefix = "api/docs";
     });
 
-    // В продакшене принудительно 
+    // В продакшене принудительн
     app.UseHttpsRedirection();
 }
 
