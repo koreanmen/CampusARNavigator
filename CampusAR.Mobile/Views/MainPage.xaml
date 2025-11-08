@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CampusAR.Mobile.Views.MainPage"
+             Title="Campus AR Navigator">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,0" VerticalOptions="Center">
+
+            <Image Source="campus_icon.png"
+                   HeightRequest="185"
+                   Aspect="AspectFit" />
+
+            <Label Text="Добро пожаловать в AR-гид по кампусу!"
+                   FontSize="32"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}" />
+
+            <Label Text="Найди любую аудиторию с помощью дополненной реальности"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+            <Button x:Name="StartARButton"
+                    Text="🚀 Запустить AR-навигацию"
+                    Clicked="OnStartARClicked"
+                    HorizontalOptions="Center"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    Padding="20,10" />
+
+            <Button x:Name="ViewMapButton"
+                    Text="🗺️ Посмотреть карту"
+                    Clicked="OnViewMapClicked"
+                    HorizontalOptions="Center"
+                    BackgroundColor="{StaticResource Tertiary}"
+                    TextColor="White"
+                    Padding="20,10" />
+
+            <Button x:Name="BrowseLocationsButton"
+                    Text="📋 Список локаций" 
+                    Clicked="OnBrowseLocationsClicked"
+                    HorizontalOptions="Center"
+                    BackgroundColor="#1a1a1a"
+                    TextColor="White"
+                    Padding="20,10" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

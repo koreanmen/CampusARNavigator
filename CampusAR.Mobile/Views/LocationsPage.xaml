@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:CampusAR.Mobile.Converters"
+             x:Class="CampusAR.Mobile.Views.LocationsPage"
+             Title="Локации кампуса">
+
+    <ContentPage.Resources>
+        <converters:LocationTypeToIconConverter x:Key="LocationTypeToIconConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <SearchBar Grid.Row="0"
+                   Placeholder="Поиск аудиторий..."
+                   TextChanged="OnSearchTextChanged"
+                   Margin="10" />
+
+        <CollectionView Grid.Row="1"
+                        x:Name="LocationsCollection"
+                        SelectionMode="Single"
+                        SelectionChanged="OnLocationSelected">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="15" ColumnDefinitions="Auto,*,Auto">
+
+                        <Frame Grid.Column="0" 
+                               BackgroundColor="{StaticResource Primary}"
+                               Padding="12"
+                               CornerRadius="25"
+                               HeightRequest="50"
+                               WidthRequest="50"
+                               VerticalOptions="Center">
+
+                            <Label Text="{Binding Type, Converter={StaticResource LocationTypeToIconConverter}}"
+                                   TextColor="White"
+                                   FontSize="20"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Frame>
+
+                        <VerticalStackLayout Grid.Column="1" Padding="10,0">
+                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Building}" FontSize="14" TextColor="Gray" />
+                            <Label Text="{Binding RoomNumber}" FontSize="12" TextColor="DarkGray" />
+                        </VerticalStackLayout>
+
+                        <Button Grid.Column="2" 
+                               Text="🚀"
+                               FontSize="16"
+                               Clicked="OnNavigateToLocation"
+                               CommandParameter="{Binding .}"
+                               BackgroundColor="Transparent"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="1"
+                           x:Name="LoadingIndicator"
+                           IsVisible="False"
+                           IsRunning="False"
+                           Color="{StaticResource Primary}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+
+    </Grid>
+</ContentPage>

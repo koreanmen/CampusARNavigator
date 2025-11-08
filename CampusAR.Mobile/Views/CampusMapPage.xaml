@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+             x:Class="CampusAR.Mobile.Views.CampusMapPage"
+             Title="Карта кампуса">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Floor Selector -->
+        <Grid Grid.Row="0" 
+               ColumnDefinitions="*,*,*,*"
+               Padding="10"
+               BackgroundColor="{StaticResource Secondary}">
+
+            <Button Grid.Column="0" Text="1 этаж" Clicked="OnFloorSelected" CommandParameter="1"/>
+            <Button Grid.Column="1" Text="2 этаж" Clicked="OnFloorSelected" CommandParameter="2"/>
+            <Button Grid.Column="2" Text="3 этаж" Clicked="OnFloorSelected" CommandParameter="3"/>
+            <Button Grid.Column="3" Text="Все" Clicked="OnFloorSelected" CommandParameter="0"/>
+        </Grid>
+
+        <!-- Map Canvas -->
+        <skia:SKCanvasView Grid.Row="1"
+                           x:Name="MapCanvas"
+                           PaintSurface="OnMapCanvasPaint"
+                           EnableTouchEvents="True"
+                           Touch="OnMapTouch"
+                           Margin="10"/>
+
+        <!-- Selected Location Info -->
+        <Frame Grid.Row="2"
+               x:Name="LocationInfoFrame"
+               IsVisible="False"
+               BackgroundColor="{StaticResource Primary}"
+               Padding="15"
+               Margin="10"
+               CornerRadius="15">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label x:Name="SelectedLocationName" 
+                           Text=""
+                           TextColor="White"
+                           FontSize="18"
+                           FontAttributes="Bold"/>
+
+                    <Label x:Name="SelectedLocationDetails"
+                           Text=""
+                           TextColor="White"
+                           FontSize="14"/>
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1"
+                        x:Name="NavigateToBtn"
+                        Text="🚀 Начать AR"
+                        Clicked="OnNavigateToClicked"
+                        BackgroundColor="Green"
+                        TextColor="White"/>
+            </Grid>
+        </Frame>
+
+    </Grid>
+</ContentPage>
